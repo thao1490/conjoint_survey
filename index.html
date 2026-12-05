@@ -6,10 +6,10 @@
   <title>Survey on Parental Preferences for Children's English Programs</title>
   <style>
     :root {
-      --primary: #2b6cb0;
-      --primary-hover: #235891;
-      --primary-soft: rgba(43, 108, 176, 0.08);
-      --primary-border: rgba(43, 108, 176, 0.28);
+      --primary: #1e3a5f;
+      --primary-hover: #142842;
+      --primary-soft: rgba(30, 58, 95, 0.07);
+      --primary-border: rgba(30, 58, 95, 0.28);
       --bg: #f3f6f9;
       --card-bg: #ffffff;
       --text: #1e293b;
@@ -109,7 +109,7 @@
     }
     input[type="text"]:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.14);
+      box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.14);
     }
     .radio-group {
       display: flex;
@@ -472,7 +472,7 @@
     <div class="info-card">
       <p style="margin-bottom: 8px;"><strong>Survey Information:</strong></p>
       <ul style="list-style-type: none; padding-left: 0; margin-left: 0;">
-        <li style="margin-bottom: 6px;">⏱️ <strong>Estimated completion time:</strong> Approximately 4 – 6 minutes.</li>
+        <li style="margin-bottom: 6px;">⏱️ <strong>Estimated completion time:</strong> Approximately 5 – 7 minutes.</li>
         <li style="margin-bottom: 0;">🔒 <strong>Data Privacy &amp; Confidentiality:</strong> All responses are strictly anonymous, encrypted, and used exclusively for academic research purposes.</li>
       </ul>
     </div>
@@ -508,56 +508,71 @@
     </div>
 
     <div class="form-group">
-      <label class="question-label">3. Approximately what is your household’s <strong>average total income</strong> from all sources per month?</label>
+      <label class="question-label">3. What is your current occupation?</label>
       <div class="radio-group">
-        <label class="radio-item"><input type="radio" name="q3_inc" value="Less than 5 million VND"> Less than 5 million VND</label>
-        <label class="radio-item"><input type="radio" name="q3_inc" value="5 million to less than 10 million VND"> 5 million to less than 10 million VND</label>
-        <label class="radio-item"><input type="radio" name="q3_inc" value="10 million to less than 15 million VND"> 10 million to less than 15 million VND</label>
-        <label class="radio-item"><input type="radio" name="q3_inc" value="15 million to less than 20 million VND"> 15 million to less than 20 million VND</label>
-        <label class="radio-item"><input type="radio" name="q3_inc" value="20 million VND or more"> 20 million VND or more</label>
+        <label class="radio-item"><input type="radio" name="q3_occ" value="Factory worker" onchange="toggleQ3Other()"> Factory worker</label>
+        <label class="radio-item"><input type="radio" name="q3_occ" value="Office staff" onchange="toggleQ3Other()"> Office staff</label>
+        <label class="radio-item"><input type="radio" name="q3_occ" value="Civil servant / Public sector / Teacher" onchange="toggleQ3Other()"> Civil servant / Public sector / Teacher</label>
+        <label class="radio-item"><input type="radio" name="q3_occ" value="Business owner / Trader / Service provider" onchange="toggleQ3Other()"> Business owner / Trader / Service provider</label>
+        <label class="radio-item" style="flex-direction: column; align-items: stretch; gap: 10px;">
+          <span style="display: flex; align-items: center;">
+            <input type="radio" name="q3_occ" id="q3_occ_other" value="Other" onchange="toggleQ3Other()"> Other (please specify)
+          </span>
+          <input type="text" id="q3_other_text" placeholder="Please specify your current occupation..." oninput="handleQ3OtherInput()">
+        </label>
       </div>
     </div>
 
     <div class="form-group">
-      <label class="question-label">4. How would you describe your household's monthly income over the past 12 months?</label>
+      <label class="question-label">4. Approximately what is your household’s <strong>average total income</strong> from all sources per month?</label>
       <div class="radio-group">
-        <label class="radio-item"><input type="radio" name="q4_stab" value="Mostly stable"> Mostly stable</label>
-        <label class="radio-item"><input type="radio" name="q4_stab" value="Somewhat variable"> Somewhat variable</label>
-        <label class="radio-item"><input type="radio" name="q4_stab" value="Highly variable"> Highly variable</label>
+        <label class="radio-item"><input type="radio" name="q4_inc" value="Less than 5 million VND"> Less than 5 million VND</label>
+        <label class="radio-item"><input type="radio" name="q4_inc" value="5 million to less than 10 million VND"> 5 million to less than 10 million VND</label>
+        <label class="radio-item"><input type="radio" name="q4_inc" value="10 million to less than 15 million VND"> 10 million to less than 15 million VND</label>
+        <label class="radio-item"><input type="radio" name="q4_inc" value="15 million to less than 20 million VND"> 15 million to less than 20 million VND</label>
+        <label class="radio-item"><input type="radio" name="q4_inc" value="20 million VND or more"> 20 million VND or more</label>
       </div>
     </div>
 
     <div class="form-group">
-      <label class="question-label">5. Which grade is your child currently attending? <span style="font-weight: 400; color: var(--text-muted); font-size: 14.5px;">(You may select multiple options if you have more than one child in primary school)</span></label>
+      <label class="question-label">5. How would you describe your household's monthly income over the past 12 months?</label>
       <div class="radio-group">
-        <label class="radio-item"><input type="checkbox" name="q5_grade" value="Grade 1"> Grade 1</label>
-        <label class="radio-item"><input type="checkbox" name="q5_grade" value="Grade 2"> Grade 2</label>
-        <label class="radio-item"><input type="checkbox" name="q5_grade" value="Grade 3"> Grade 3</label>
-        <label class="radio-item"><input type="checkbox" name="q5_grade" value="Grade 4"> Grade 4</label>
-        <label class="radio-item"><input type="checkbox" name="q5_grade" value="Grade 5"> Grade 5</label>
+        <label class="radio-item"><input type="radio" name="q5_stab" value="Mostly stable"> Mostly stable</label>
+        <label class="radio-item"><input type="radio" name="q5_stab" value="Somewhat variable"> Somewhat variable</label>
+        <label class="radio-item"><input type="radio" name="q5_stab" value="Highly variable"> Highly variable</label>
       </div>
     </div>
 
     <div class="form-group">
-      <label class="question-label">6. Does your child currently attend any English classes outside of primary school? (e.g., private tutoring with school teachers, small group classes, English centers, etc.)</label>
+      <label class="question-label">6. Which grade is your child currently attending? <span style="font-weight: 400; color: var(--text-muted); font-size: 14.5px;">(You may select multiple options if you have more than one child in primary school)</span></label>
       <div class="radio-group">
-        <label class="radio-item"><input type="radio" name="q6_ext" value="Yes" onchange="toggleQ7()"> Yes</label>
-        <label class="radio-item"><input type="radio" name="q6_ext" value="No" onchange="toggleQ7()"> No</label>
+        <label class="radio-item"><input type="checkbox" name="q6_grade" value="Grade 1"> Grade 1</label>
+        <label class="radio-item"><input type="checkbox" name="q6_grade" value="Grade 2"> Grade 2</label>
+        <label class="radio-item"><input type="checkbox" name="q6_grade" value="Grade 3"> Grade 3</label>
+        <label class="radio-item"><input type="checkbox" name="q6_grade" value="Grade 4"> Grade 4</label>
+        <label class="radio-item"><input type="checkbox" name="q6_grade" value="Grade 5"> Grade 5</label>
       </div>
     </div>
 
-    <div class="form-group" id="q7_group" style="display: none;">
-      <label class="question-label">7. If YES, approximately how much does your household spend on your child's English learning <strong>each month</strong>?</label>
+    <div class="form-group">
+      <label class="question-label">7. Does your child currently attend any English classes outside of primary school? (e.g., private tutoring with school teachers, small group classes, English centers, etc.)</label>
       <div class="radio-group">
-        <label class="radio-item"><input type="radio" name="q7_bud" value="Less than 480,000 VND"> Less than 480,000 VND</label>
-        <label class="radio-item"><input type="radio" name="q7_bud" value="481,000 - 800,000 VND"> 481,000 – 800,000 VND</label>
-        <label class="radio-item"><input type="radio" name="q7_bud" value="801,000 - 1,200,000 VND"> 801,000 – 1,200,000 VND</label>
-        <label class="radio-item"><input type="radio" name="q7_bud" value="More than 1,200,000 VND"> More than 1,200,000 VND</label>
+        <label class="radio-item"><input type="radio" name="q7_ext" value="Yes" onchange="toggleQ8()"> Yes</label>
+        <label class="radio-item"><input type="radio" name="q7_ext" value="No" onchange="toggleQ8()"> No</label>
+      </div>
+    </div>
+
+    <div class="form-group" id="q8_group" style="display: none;">
+      <label class="question-label">8. If YES, approximately how much does your household spend on your child's English learning <strong>each month</strong>?</label>
+      <div class="radio-group">
+        <label class="radio-item"><input type="radio" name="q8_bud" value="Less than 480,000 VND"> Less than 480,000 VND</label>
+        <label class="radio-item"><input type="radio" name="q8_bud" value="481,000 - 800,000 VND"> 481,000 – 800,000 VND</label>
+        <label class="radio-item"><input type="radio" name="q8_bud" value="801,000 - 1,200,000 VND"> 801,000 – 1,200,000 VND</label>
+        <label class="radio-item"><input type="radio" name="q8_bud" value="More than 1,200,000 VND"> More than 1,200,000 VND</label>
       </div>
     </div>
 
     <div class="btn-nav-group">
-      <button class="btn btn-secondary" onclick="prevStep(1)">« BACK</button>
       <button class="btn btn-primary" onclick="nextStep(1)">NEXT »</button>
     </div>
   </div>
@@ -569,14 +584,13 @@
     <div id="likertContainer"></div>
     
     <div class="btn-nav-group">
-      <button class="btn btn-secondary" onclick="prevStep(2)">« BACK</button>
       <button class="btn btn-primary" onclick="nextStep(2)">NEXT »</button>
     </div>
   </div>
 
   <!-- STEP 3: PART 3 INTRO & FIXED CONDITIONS -->
   <div class="step-page" id="step3">
-    <h2>Part 3: Choice-Based Conjoint Tasks</h2>
+    <h2>Part 3: Choosing English Learning Program</h2>
     <p>In this section, you will act as the primary decision-maker choosing an outside English program for your child. You will be presented with <strong>6 hypothetical choice scenarios</strong>. In each scenario, please evaluate the two offered programs (Program A vs. Program B) and select the single program you would <strong>most prefer</strong> for your child.</p>
 
     <div class="info-card">
@@ -592,7 +606,6 @@
     </div>
 
     <div class="btn-nav-group">
-      <button class="btn btn-secondary" onclick="prevStep(3)">« BACK</button>
       <button class="btn btn-primary" onclick="nextStep(3)">NEXT »</button>
     </div>
   </div>
@@ -653,7 +666,6 @@
     </ul>
 
     <div class="btn-nav-group">
-      <button class="btn btn-secondary" onclick="prevStep(4)">« BACK</button>
       <button class="btn btn-primary" onclick="nextStep(4)">START CHOICE TASKS »</button>
     </div>
   </div>
@@ -681,103 +693,103 @@
     {
       "task": 1,
       "Class_A": {
-        "tuition": "640,000 VND/period ( 80,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to   576,000 VND/period)<br>Immediate payment: 3,456,000 VND",
-        "deposit": "No deposit required (0 VND)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Private classroom at teacher's home"
+        "tuition": "  800,000 VND/period (100,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   760,000 VND/period)<br>Immediate payment: 2,280,000 VND",
+        "deposit": "1-period deposit:   800,000 VND (deducted from final period; forfeited if dropout)",
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at a private English center"
       },
       "Class_B": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
-        "deposit": "0.5-period deposit:   240,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Private English center"
+        "tuition": "  800,000 VND/period (100,000 VND/session)",
+        "payment": "Pay per period (no discount)<br>Immediate payment:   800,000 VND",
+        "deposit": "0.5-period deposit:   400,000 VND (deducted from final period; forfeited if dropout)",
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at a local community or cultural center"
       }
     },
     {
       "task": 2,
       "Class_A": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
+        "tuition": "  640,000 VND/period ( 80,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to   576,000 VND/period)<br>Immediate payment: 3,456,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Community center / Cultural house"
+        "focus": "Task-based, game-based, and interactive activities",
+        "location": "A classroom at the teacher's home"
       },
       "Class_B": {
-        "tuition": "640,000 VND/period ( 80,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment:   640,000 VND",
-        "deposit": "0.5-period deposit:   320,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Phonics standardization & Foundation literacy",
-        "location": "Private classroom at teacher's home"
+        "tuition": "  480,000 VND/period ( 60,000 VND/session)",
+        "payment": "Pay per period (no discount)<br>Immediate payment:   480,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at the teacher's home"
       }
     },
     {
       "task": 3,
       "Class_A": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
+        "tuition": "  480,000 VND/period ( 60,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Private classroom at teacher's home"
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at the teacher's home"
       },
       "Class_B": {
         "tuition": "1,200,000 VND/period (150,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
+        "payment": "Pay 6 periods upfront (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
         "deposit": "1-period deposit: 1,200,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Community center / Cultural house"
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at a local community or cultural center"
       }
     },
     {
       "task": 4,
       "Class_A": {
-        "tuition": "960,000 VND/period (120,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment:   960,000 VND",
+        "tuition": "  640,000 VND/period ( 80,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to   576,000 VND/period)<br>Immediate payment: 3,456,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Community center / Cultural house"
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at a private English center"
       },
       "Class_B": {
-        "tuition": "640,000 VND/period ( 80,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   608,000 VND/period)<br>Immediate payment: 1,824,000 VND",
-        "deposit": "0.5-period deposit:   320,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Phonics standardization & Foundation literacy",
-        "location": "Private classroom at teacher's home"
+        "tuition": "  800,000 VND/period (100,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   760,000 VND/period)<br>Immediate payment: 2,280,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Task-based, game-based, and interactive activities",
+        "location": "A classroom at the teacher's home"
       }
     },
     {
       "task": 5,
       "Class_A": {
-        "tuition": "800,000 VND/period (100,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment:   800,000 VND",
+        "tuition": "1,200,000 VND/period (150,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Game-based learning & Group activities",
-        "location": "Private English center"
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at the teacher's home"
       },
       "Class_B": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
+        "tuition": "  480,000 VND/period ( 60,000 VND/session)",
+        "payment": "Pay per period (no discount)<br>Immediate payment:   480,000 VND",
         "deposit": "0.5-period deposit:   240,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Community center / Cultural house"
+        "focus": "Task-based, game-based, and interactive activities",
+        "location": "A classroom at the teacher's home"
       }
     },
     {
       "task": 6,
       "Class_A": {
-        "tuition": "640,000 VND/period ( 80,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   608,000 VND/period)<br>Immediate payment: 1,824,000 VND",
-        "deposit": "No deposit required (0 VND)",
-        "focus": "Phonics standardization & Foundation literacy",
-        "location": "Private English center"
+        "tuition": "  960,000 VND/period (120,000 VND/session)",
+        "payment": "Pay per period (no discount)<br>Immediate payment:   960,000 VND",
+        "deposit": "1-period deposit:   960,000 VND (deducted from final period; forfeited if dropout)",
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at the teacher's home"
       },
       "Class_B": {
-        "tuition": "960,000 VND/period (120,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment:   960,000 VND",
-        "deposit": "0.5-period deposit:   480,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Private classroom at teacher's home"
+        "tuition": "  480,000 VND/period ( 60,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at the teacher's home"
       }
     }
   ],
@@ -785,103 +797,103 @@
     {
       "task": 1,
       "Class_A": {
-        "tuition": "640,000 VND/period ( 80,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment:   640,000 VND",
-        "deposit": "1-period deposit:   640,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Game-based learning & Group activities",
-        "location": "Private English center"
+        "tuition": "1,200,000 VND/period (150,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to 1,140,000 VND/period)<br>Immediate payment: 3,420,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at the teacher's home"
       },
       "Class_B": {
-        "tuition": "960,000 VND/period (120,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to   864,000 VND/period)<br>Immediate payment: 5,184,000 VND",
+        "tuition": "  480,000 VND/period ( 60,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Phonics standardization & Foundation literacy",
-        "location": "Private classroom at teacher's home"
+        "focus": "Task-based, game-based, and interactive activities",
+        "location": "A classroom at a local community or cultural center"
       }
     },
     {
       "task": 2,
       "Class_A": {
-        "tuition": "960,000 VND/period (120,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to   864,000 VND/period)<br>Immediate payment: 5,184,000 VND",
+        "tuition": "  640,000 VND/period ( 80,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to   576,000 VND/period)<br>Immediate payment: 3,456,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Private English center"
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at the teacher's home"
       },
       "Class_B": {
-        "tuition": "640,000 VND/period ( 80,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   608,000 VND/period)<br>Immediate payment: 1,824,000 VND",
-        "deposit": "1-period deposit:   640,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Community center / Cultural house"
+        "tuition": "  480,000 VND/period ( 60,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
+        "deposit": "0.5-period deposit:   240,000 VND (deducted from final period; forfeited if dropout)",
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at a private English center"
       }
     },
     {
       "task": 3,
       "Class_A": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
+        "tuition": "  480,000 VND/period ( 60,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Private classroom at teacher's home"
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at the teacher's home"
       },
       "Class_B": {
         "tuition": "1,200,000 VND/period (150,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
+        "payment": "Pay 6 periods upfront (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
         "deposit": "1-period deposit: 1,200,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Community center / Cultural house"
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at a local community or cultural center"
       }
     },
     {
       "task": 4,
       "Class_A": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment:   480,000 VND",
-        "deposit": "0.5-period deposit:   240,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Private English center"
+        "tuition": "  960,000 VND/period (120,000 VND/session)",
+        "payment": "Pay per period (no discount)<br>Immediate payment:   960,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at the teacher's home"
       },
       "Class_B": {
-        "tuition": "960,000 VND/period (120,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   912,000 VND/period)<br>Immediate payment: 2,736,000 VND",
-        "deposit": "1-period deposit:   960,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Community center / Cultural house"
+        "tuition": "  800,000 VND/period (100,000 VND/session)",
+        "payment": "Pay per period (no discount)<br>Immediate payment:   800,000 VND",
+        "deposit": "0.5-period deposit:   400,000 VND (deducted from final period; forfeited if dropout)",
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at a private English center"
       }
     },
     {
       "task": 5,
       "Class_A": {
-        "tuition": "640,000 VND/period ( 80,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to   576,000 VND/period)<br>Immediate payment: 3,456,000 VND",
+        "tuition": "  480,000 VND/period ( 60,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to   432,000 VND/period)<br>Immediate payment: 2,592,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Game-based learning & Group activities",
-        "location": "Private English center"
+        "focus": "Phonics and foundational reading and writing skills",
+        "location": "A classroom at a private English center"
       },
       "Class_B": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment:   480,000 VND",
-        "deposit": "1-period deposit:   480,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Phonics standardization & Foundation literacy",
-        "location": "Community center / Cultural house"
+        "tuition": "  960,000 VND/period (120,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to   864,000 VND/period)<br>Immediate payment: 5,184,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at a private English center"
       }
     },
     {
       "task": 6,
       "Class_A": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
-        "deposit": "1-period deposit:   480,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Private English center"
+        "tuition": "  800,000 VND/period (100,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   760,000 VND/period)<br>Immediate payment: 2,280,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Phonics and foundational reading and writing skills",
+        "location": "A classroom at the teacher's home"
       },
       "Class_B": {
-        "tuition": "800,000 VND/period (100,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment:   800,000 VND",
-        "deposit": "0.5-period deposit:   400,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Phonics standardization & Foundation literacy",
-        "location": "Private classroom at teacher's home"
+        "tuition": "  800,000 VND/period (100,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to   720,000 VND/period)<br>Immediate payment: 4,320,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at the teacher's home"
       }
     }
   ],
@@ -890,102 +902,102 @@
       "task": 1,
       "Class_A": {
         "tuition": "1,200,000 VND/period (150,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
-        "deposit": "No deposit required (0 VND)",
-        "focus": "Phonics standardization & Foundation literacy",
-        "location": "Community center / Cultural house"
+        "payment": "Pay per period (no discount)<br>Immediate payment: 1,200,000 VND",
+        "deposit": "1-period deposit: 1,200,000 VND (deducted from final period; forfeited if dropout)",
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at a private English center"
       },
       "Class_B": {
-        "tuition": "800,000 VND/period (100,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   760,000 VND/period)<br>Immediate payment: 2,280,000 VND",
-        "deposit": "1-period deposit:   800,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Game-based learning & Group activities",
-        "location": "Private classroom at teacher's home"
+        "tuition": "  640,000 VND/period ( 80,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   608,000 VND/period)<br>Immediate payment: 1,824,000 VND",
+        "deposit": "0.5-period deposit:   320,000 VND (deducted from final period; forfeited if dropout)",
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at the teacher's home"
       }
     },
     {
       "task": 2,
       "Class_A": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment:   480,000 VND",
+        "tuition": "  960,000 VND/period (120,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   912,000 VND/period)<br>Immediate payment: 2,736,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Community center / Cultural house"
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at a private English center"
       },
       "Class_B": {
-        "tuition": "640,000 VND/period ( 80,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   608,000 VND/period)<br>Immediate payment: 1,824,000 VND",
-        "deposit": "1-period deposit:   640,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Game-based learning & Group activities",
-        "location": "Private classroom at teacher's home"
+        "tuition": "  800,000 VND/period (100,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   760,000 VND/period)<br>Immediate payment: 2,280,000 VND",
+        "deposit": "1-period deposit:   800,000 VND (deducted from final period; forfeited if dropout)",
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at the teacher's home"
       }
     },
     {
       "task": 3,
       "Class_A": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
+        "tuition": "  480,000 VND/period ( 60,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Private classroom at teacher's home"
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at the teacher's home"
       },
       "Class_B": {
         "tuition": "1,200,000 VND/period (150,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
+        "payment": "Pay 6 periods upfront (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
         "deposit": "1-period deposit: 1,200,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Community center / Cultural house"
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at a local community or cultural center"
       }
     },
     {
       "task": 4,
       "Class_A": {
-        "tuition": "960,000 VND/period (120,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   912,000 VND/period)<br>Immediate payment: 2,736,000 VND",
-        "deposit": "0.5-period deposit:   480,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Community center / Cultural house"
+        "tuition": "  480,000 VND/period ( 60,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to   432,000 VND/period)<br>Immediate payment: 2,592,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Task-based, game-based, and interactive activities",
+        "location": "A classroom at a local community or cultural center"
       },
       "Class_B": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to   432,000 VND/period)<br>Immediate payment: 2,592,000 VND",
-        "deposit": "No deposit required (0 VND)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Private classroom at teacher's home"
+        "tuition": "  640,000 VND/period ( 80,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   608,000 VND/period)<br>Immediate payment: 1,824,000 VND",
+        "deposit": "0.5-period deposit:   320,000 VND (deducted from final period; forfeited if dropout)",
+        "focus": "Task-based, game-based, and interactive activities",
+        "location": "A classroom at the teacher's home"
       }
     },
     {
       "task": 5,
       "Class_A": {
-        "tuition": "960,000 VND/period (120,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   912,000 VND/period)<br>Immediate payment: 2,736,000 VND",
-        "deposit": "1-period deposit:   960,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Community center / Cultural house"
+        "tuition": "  800,000 VND/period (100,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   760,000 VND/period)<br>Immediate payment: 2,280,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at a local community or cultural center"
       },
       "Class_B": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to   432,000 VND/period)<br>Immediate payment: 2,592,000 VND",
+        "tuition": "  800,000 VND/period (100,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   760,000 VND/period)<br>Immediate payment: 2,280,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Private classroom at teacher's home"
+        "focus": "Task-based, game-based, and interactive activities",
+        "location": "A classroom at a local community or cultural center"
       }
     },
     {
       "task": 6,
       "Class_A": {
-        "tuition": "960,000 VND/period (120,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   912,000 VND/period)<br>Immediate payment: 2,736,000 VND",
-        "deposit": "1-period deposit:   960,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Phonics standardization & Foundation literacy",
-        "location": "Private classroom at teacher's home"
+        "tuition": "  640,000 VND/period ( 80,000 VND/session)",
+        "payment": "Pay per period (no discount)<br>Immediate payment:   640,000 VND",
+        "deposit": "1-period deposit:   640,000 VND (deducted from final period; forfeited if dropout)",
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at a local community or cultural center"
       },
       "Class_B": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment:   480,000 VND",
+        "tuition": "  800,000 VND/period (100,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to   720,000 VND/period)<br>Immediate payment: 4,320,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Private English center"
+        "focus": "Phonics and foundational reading and writing skills",
+        "location": "A classroom at a local community or cultural center"
       }
     }
   ],
@@ -993,103 +1005,103 @@
     {
       "task": 1,
       "Class_A": {
-        "tuition": "960,000 VND/period (120,000 VND/session)",
+        "tuition": "  960,000 VND/period (120,000 VND/session)",
         "payment": "Pay per period (no discount)<br>Immediate payment:   960,000 VND",
         "deposit": "0.5-period deposit:   480,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Game-based learning & Group activities",
-        "location": "Private English center"
+        "focus": "Task-based, game-based, and interactive activities",
+        "location": "A classroom at the teacher's home"
       },
       "Class_B": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to   432,000 VND/period)<br>Immediate payment: 2,592,000 VND",
+        "tuition": "1,200,000 VND/period (150,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to 1,140,000 VND/period)<br>Immediate payment: 3,420,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Phonics standardization & Foundation literacy",
-        "location": "Community center / Cultural house"
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at the teacher's home"
       }
     },
     {
       "task": 2,
       "Class_A": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment:   480,000 VND",
+        "tuition": "  960,000 VND/period (120,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to   864,000 VND/period)<br>Immediate payment: 5,184,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Game-based learning & Group activities",
-        "location": "Private classroom at teacher's home"
+        "focus": "Task-based, game-based, and interactive activities",
+        "location": "A classroom at a private English center"
       },
       "Class_B": {
-        "tuition": "640,000 VND/period ( 80,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   608,000 VND/period)<br>Immediate payment: 1,824,000 VND",
-        "deposit": "1-period deposit:   640,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Community center / Cultural house"
+        "tuition": "1,200,000 VND/period (150,000 VND/session)",
+        "payment": "Pay per period (no discount)<br>Immediate payment: 1,200,000 VND",
+        "deposit": "0.5-period deposit:   600,000 VND (deducted from final period; forfeited if dropout)",
+        "focus": "Task-based, game-based, and interactive activities",
+        "location": "A classroom at a local community or cultural center"
       }
     },
     {
       "task": 3,
       "Class_A": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
+        "tuition": "  480,000 VND/period ( 60,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Private classroom at teacher's home"
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at the teacher's home"
       },
       "Class_B": {
         "tuition": "1,200,000 VND/period (150,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
+        "payment": "Pay 6 periods upfront (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
         "deposit": "1-period deposit: 1,200,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Community center / Cultural house"
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at a local community or cultural center"
       }
     },
     {
       "task": 4,
       "Class_A": {
-        "tuition": "640,000 VND/period ( 80,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   608,000 VND/period)<br>Immediate payment: 1,824,000 VND",
-        "deposit": "0.5-period deposit:   320,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Private classroom at teacher's home"
+        "tuition": "  480,000 VND/period ( 60,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at a private English center"
       },
       "Class_B": {
         "tuition": "1,200,000 VND/period (150,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
+        "payment": "Pay 6 periods upfront (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Private English center"
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at a private English center"
       }
     },
     {
       "task": 5,
       "Class_A": {
-        "tuition": "800,000 VND/period (100,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment:   800,000 VND",
-        "deposit": "0.5-period deposit:   400,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Phonics standardization & Foundation literacy",
-        "location": "Private classroom at teacher's home"
+        "tuition": "  480,000 VND/period ( 60,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at a local community or cultural center"
       },
       "Class_B": {
-        "tuition": "640,000 VND/period ( 80,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to   576,000 VND/period)<br>Immediate payment: 3,456,000 VND",
-        "deposit": "No deposit required (0 VND)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Community center / Cultural house"
+        "tuition": "  640,000 VND/period ( 80,000 VND/session)",
+        "payment": "Pay per period (no discount)<br>Immediate payment:   640,000 VND",
+        "deposit": "0.5-period deposit:   320,000 VND (deducted from final period; forfeited if dropout)",
+        "focus": "Phonics and foundational reading and writing skills",
+        "location": "A classroom at the teacher's home"
       }
     },
     {
       "task": 6,
       "Class_A": {
-        "tuition": "640,000 VND/period ( 80,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   608,000 VND/period)<br>Immediate payment: 1,824,000 VND",
-        "deposit": "0.5-period deposit:   320,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Private English center"
+        "tuition": "  640,000 VND/period ( 80,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to   576,000 VND/period)<br>Immediate payment: 3,456,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at a local community or cultural center"
       },
       "Class_B": {
-        "tuition": "960,000 VND/period (120,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment:   960,000 VND",
-        "deposit": "1-period deposit:   960,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Game-based learning & Group activities",
-        "location": "Private classroom at teacher's home"
+        "tuition": "1,200,000 VND/period (150,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at a private English center"
       }
     }
   ],
@@ -1097,103 +1109,103 @@
     {
       "task": 1,
       "Class_A": {
-        "tuition": "640,000 VND/period ( 80,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment:   640,000 VND",
-        "deposit": "1-period deposit:   640,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Private classroom at teacher's home"
+        "tuition": "1,200,000 VND/period (150,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at a private English center"
       },
       "Class_B": {
-        "tuition": "800,000 VND/period (100,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to   720,000 VND/period)<br>Immediate payment: 4,320,000 VND",
+        "tuition": "  480,000 VND/period ( 60,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to   432,000 VND/period)<br>Immediate payment: 2,592,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Phonics standardization & Foundation literacy",
-        "location": "Private English center"
+        "focus": "Phonics and foundational reading and writing skills",
+        "location": "A classroom at a local community or cultural center"
       }
     },
     {
       "task": 2,
       "Class_A": {
-        "tuition": "1,200,000 VND/period (150,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment: 1,200,000 VND",
+        "tuition": "  480,000 VND/period ( 60,000 VND/session)",
+        "payment": "Pay per period (no discount)<br>Immediate payment:   480,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Private classroom at teacher's home"
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at the teacher's home"
       },
       "Class_B": {
-        "tuition": "960,000 VND/period (120,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   912,000 VND/period)<br>Immediate payment: 2,736,000 VND",
-        "deposit": "1-period deposit:   960,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Community center / Cultural house"
+        "tuition": "  800,000 VND/period (100,000 VND/session)",
+        "payment": "Pay per period (no discount)<br>Immediate payment:   800,000 VND",
+        "deposit": "0.5-period deposit:   400,000 VND (deducted from final period; forfeited if dropout)",
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at a local community or cultural center"
       }
     },
     {
       "task": 3,
       "Class_A": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
+        "tuition": "  480,000 VND/period ( 60,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Private classroom at teacher's home"
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at the teacher's home"
       },
       "Class_B": {
         "tuition": "1,200,000 VND/period (150,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
+        "payment": "Pay 6 periods upfront (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
         "deposit": "1-period deposit: 1,200,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Community center / Cultural house"
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at a local community or cultural center"
       }
     },
     {
       "task": 4,
       "Class_A": {
-        "tuition": "1,200,000 VND/period (150,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
+        "tuition": "  640,000 VND/period ( 80,000 VND/session)",
+        "payment": "Pay per period (no discount)<br>Immediate payment:   640,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Private English center"
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at the teacher's home"
       },
       "Class_B": {
-        "tuition": "800,000 VND/period (100,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   760,000 VND/period)<br>Immediate payment: 2,280,000 VND",
-        "deposit": "1-period deposit:   800,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Phonics standardization & Foundation literacy",
-        "location": "Community center / Cultural house"
+        "tuition": "1,200,000 VND/period (150,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at a local community or cultural center"
       }
     },
     {
       "task": 5,
       "Class_A": {
-        "tuition": "1,200,000 VND/period (150,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment: 1,200,000 VND",
-        "deposit": "0.5-period deposit:   600,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Community center / Cultural house"
+        "tuition": "  960,000 VND/period (120,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   912,000 VND/period)<br>Immediate payment: 2,736,000 VND",
+        "deposit": "0.5-period deposit:   480,000 VND (deducted from final period; forfeited if dropout)",
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at the teacher's home"
       },
       "Class_B": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to   432,000 VND/period)<br>Immediate payment: 2,592,000 VND",
+        "tuition": "1,200,000 VND/period (150,000 VND/session)",
+        "payment": "Pay per period (no discount)<br>Immediate payment: 1,200,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Private classroom at teacher's home"
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at the teacher's home"
       }
     },
     {
       "task": 6,
       "Class_A": {
-        "tuition": "1,200,000 VND/period (150,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
+        "tuition": "  480,000 VND/period ( 60,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Community center / Cultural house"
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at a private English center"
       },
       "Class_B": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
-        "deposit": "1-period deposit:   480,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Game-based learning & Group activities",
-        "location": "Private English center"
+        "tuition": "  480,000 VND/period ( 60,000 VND/session)",
+        "payment": "Pay per period (no discount)<br>Immediate payment:   480,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at the teacher's home"
       }
     }
   ],
@@ -1201,103 +1213,103 @@
     {
       "task": 1,
       "Class_A": {
-        "tuition": "800,000 VND/period (100,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment:   800,000 VND",
+        "tuition": "  480,000 VND/period ( 60,000 VND/session)",
+        "payment": "Pay per period (no discount)<br>Immediate payment:   480,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Game-based learning & Group activities",
-        "location": "Community center / Cultural house"
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at a private English center"
       },
       "Class_B": {
-        "tuition": "960,000 VND/period (120,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   912,000 VND/period)<br>Immediate payment: 2,736,000 VND",
-        "deposit": "0.5-period deposit:   480,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Phonics standardization & Foundation literacy",
-        "location": "Private classroom at teacher's home"
+        "tuition": "1,200,000 VND/period (150,000 VND/session)",
+        "payment": "Pay per period (no discount)<br>Immediate payment: 1,200,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at a local community or cultural center"
       }
     },
     {
       "task": 2,
       "Class_A": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
-        "deposit": "0.5-period deposit:   240,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Private English center"
+        "tuition": "  960,000 VND/period (120,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to   864,000 VND/period)<br>Immediate payment: 5,184,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Phonics and foundational reading and writing skills",
+        "location": "A classroom at a local community or cultural center"
       },
       "Class_B": {
-        "tuition": "1,200,000 VND/period (150,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
+        "tuition": "  960,000 VND/period (120,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   912,000 VND/period)<br>Immediate payment: 2,736,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Community center / Cultural house"
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at a local community or cultural center"
       }
     },
     {
       "task": 3,
       "Class_A": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
+        "tuition": "  480,000 VND/period ( 60,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Private classroom at teacher's home"
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at the teacher's home"
       },
       "Class_B": {
         "tuition": "1,200,000 VND/period (150,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
+        "payment": "Pay 6 periods upfront (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
         "deposit": "1-period deposit: 1,200,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Community center / Cultural house"
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at a local community or cultural center"
       }
     },
     {
       "task": 4,
       "Class_A": {
-        "tuition": "960,000 VND/period (120,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment:   960,000 VND",
-        "deposit": "No deposit required (0 VND)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Community center / Cultural house"
+        "tuition": "  640,000 VND/period ( 80,000 VND/session)",
+        "payment": "Pay per period (no discount)<br>Immediate payment:   640,000 VND",
+        "deposit": "0.5-period deposit:   320,000 VND (deducted from final period; forfeited if dropout)",
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at a local community or cultural center"
       },
       "Class_B": {
-        "tuition": "640,000 VND/period ( 80,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   608,000 VND/period)<br>Immediate payment: 1,824,000 VND",
-        "deposit": "0.5-period deposit:   320,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Game-based learning & Group activities",
-        "location": "Private English center"
+        "tuition": "  800,000 VND/period (100,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   760,000 VND/period)<br>Immediate payment: 2,280,000 VND",
+        "deposit": "0.5-period deposit:   400,000 VND (deducted from final period; forfeited if dropout)",
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at the teacher's home"
       }
     },
     {
       "task": 5,
       "Class_A": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment:   480,000 VND",
-        "deposit": "0.5-period deposit:   240,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Private English center"
+        "tuition": "  960,000 VND/period (120,000 VND/session)",
+        "payment": "Pay per period (no discount)<br>Immediate payment:   960,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at a local community or cultural center"
       },
       "Class_B": {
-        "tuition": "800,000 VND/period (100,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to   720,000 VND/period)<br>Immediate payment: 4,320,000 VND",
-        "deposit": "No deposit required (0 VND)",
-        "focus": "Game-based learning & Group activities",
-        "location": "Community center / Cultural house"
+        "tuition": "  640,000 VND/period ( 80,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   608,000 VND/period)<br>Immediate payment: 1,824,000 VND",
+        "deposit": "0.5-period deposit:   320,000 VND (deducted from final period; forfeited if dropout)",
+        "focus": "Phonics and foundational reading and writing skills",
+        "location": "A classroom at the teacher's home"
       }
     },
     {
       "task": 6,
       "Class_A": {
-        "tuition": "960,000 VND/period (120,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to   864,000 VND/period)<br>Immediate payment: 5,184,000 VND",
+        "tuition": "  960,000 VND/period (120,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to   864,000 VND/period)<br>Immediate payment: 5,184,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Private English center"
+        "focus": "Task-based, game-based, and interactive activities",
+        "location": "A classroom at a local community or cultural center"
       },
       "Class_B": {
-        "tuition": "640,000 VND/period ( 80,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment:   640,000 VND",
-        "deposit": "1-period deposit:   640,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Private classroom at teacher's home"
+        "tuition": "  800,000 VND/period (100,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to   720,000 VND/period)<br>Immediate payment: 4,320,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Task-based, game-based, and interactive activities",
+        "location": "A classroom at the teacher's home"
       }
     }
   ],
@@ -1305,103 +1317,103 @@
     {
       "task": 1,
       "Class_A": {
-        "tuition": "960,000 VND/period (120,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   912,000 VND/period)<br>Immediate payment: 2,736,000 VND",
-        "deposit": "0.5-period deposit:   480,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Game-based learning & Group activities",
-        "location": "Private English center"
-      },
-      "Class_B": {
-        "tuition": "800,000 VND/period (100,000 VND/session)",
+        "tuition": "  800,000 VND/period (100,000 VND/session)",
         "payment": "Pay per period (no discount)<br>Immediate payment:   800,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Private classroom at teacher's home"
+        "focus": "Task-based, game-based, and interactive activities",
+        "location": "A classroom at a private English center"
+      },
+      "Class_B": {
+        "tuition": "  480,000 VND/period ( 60,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
+        "deposit": "0.5-period deposit:   240,000 VND (deducted from final period; forfeited if dropout)",
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at a local community or cultural center"
       }
     },
     {
       "task": 2,
       "Class_A": {
-        "tuition": "800,000 VND/period (100,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   760,000 VND/period)<br>Immediate payment: 2,280,000 VND",
-        "deposit": "0.5-period deposit:   400,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Phonics standardization & Foundation literacy",
-        "location": "Private classroom at teacher's home"
+        "tuition": "  960,000 VND/period (120,000 VND/session)",
+        "payment": "Pay per period (no discount)<br>Immediate payment:   960,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Task-based, game-based, and interactive activities",
+        "location": "A classroom at the teacher's home"
       },
       "Class_B": {
-        "tuition": "640,000 VND/period ( 80,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment:   640,000 VND",
-        "deposit": "No deposit required (0 VND)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Private English center"
+        "tuition": "1,200,000 VND/period (150,000 VND/session)",
+        "payment": "Pay per period (no discount)<br>Immediate payment: 1,200,000 VND",
+        "deposit": "1-period deposit: 1,200,000 VND (deducted from final period; forfeited if dropout)",
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at the teacher's home"
       }
     },
     {
       "task": 3,
       "Class_A": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
+        "tuition": "  480,000 VND/period ( 60,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Private classroom at teacher's home"
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at the teacher's home"
       },
       "Class_B": {
         "tuition": "1,200,000 VND/period (150,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
+        "payment": "Pay 6 periods upfront (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
         "deposit": "1-period deposit: 1,200,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Community center / Cultural house"
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at a local community or cultural center"
       }
     },
     {
       "task": 4,
       "Class_A": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
-        "deposit": "0.5-period deposit:   240,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Game-based learning & Group activities",
-        "location": "Private English center"
+        "tuition": "  960,000 VND/period (120,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   912,000 VND/period)<br>Immediate payment: 2,736,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at the teacher's home"
       },
       "Class_B": {
-        "tuition": "640,000 VND/period ( 80,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to   576,000 VND/period)<br>Immediate payment: 3,456,000 VND",
-        "deposit": "No deposit required (0 VND)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Community center / Cultural house"
+        "tuition": "  960,000 VND/period (120,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   912,000 VND/period)<br>Immediate payment: 2,736,000 VND",
+        "deposit": "1-period deposit:   960,000 VND (deducted from final period; forfeited if dropout)",
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at a local community or cultural center"
       }
     },
     {
       "task": 5,
       "Class_A": {
-        "tuition": "1,200,000 VND/period (150,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment: 1,200,000 VND",
-        "deposit": "1-period deposit: 1,200,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Community center / Cultural house"
+        "tuition": "  640,000 VND/period ( 80,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to   576,000 VND/period)<br>Immediate payment: 3,456,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Task-based, game-based, and interactive activities",
+        "location": "A classroom at the teacher's home"
       },
       "Class_B": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to   432,000 VND/period)<br>Immediate payment: 2,592,000 VND",
+        "tuition": "  480,000 VND/period ( 60,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Phonics standardization & Foundation literacy",
-        "location": "Private English center"
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at a private English center"
       }
     },
     {
       "task": 6,
       "Class_A": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment:   480,000 VND",
-        "deposit": "0.5-period deposit:   240,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Private English center"
+        "tuition": "  640,000 VND/period ( 80,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   608,000 VND/period)<br>Immediate payment: 1,824,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Phonics and foundational reading and writing skills",
+        "location": "A classroom at a private English center"
       },
       "Class_B": {
-        "tuition": "640,000 VND/period ( 80,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to   576,000 VND/period)<br>Immediate payment: 3,456,000 VND",
-        "deposit": "No deposit required (0 VND)",
-        "focus": "Game-based learning & Group activities",
-        "location": "Private classroom at teacher's home"
+        "tuition": "  960,000 VND/period (120,000 VND/session)",
+        "payment": "Pay per period (no discount)<br>Immediate payment:   960,000 VND",
+        "deposit": "0.5-period deposit:   480,000 VND (deducted from final period; forfeited if dropout)",
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at the teacher's home"
       }
     }
   ],
@@ -1409,103 +1421,103 @@
     {
       "task": 1,
       "Class_A": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
-        "deposit": "No deposit required (0 VND)",
-        "focus": "Game-based learning & Group activities",
-        "location": "Community center / Cultural house"
+        "tuition": "  640,000 VND/period ( 80,000 VND/session)",
+        "payment": "Pay per period (no discount)<br>Immediate payment:   640,000 VND",
+        "deposit": "1-period deposit:   640,000 VND (deducted from final period; forfeited if dropout)",
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at the teacher's home"
       },
       "Class_B": {
-        "tuition": "960,000 VND/period (120,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment:   960,000 VND",
-        "deposit": "0.5-period deposit:   480,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Phonics standardization & Foundation literacy",
-        "location": "Private English center"
+        "tuition": "  640,000 VND/period ( 80,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to   576,000 VND/period)<br>Immediate payment: 3,456,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at a private English center"
       }
     },
     {
       "task": 2,
       "Class_A": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to   432,000 VND/period)<br>Immediate payment: 2,592,000 VND",
+        "tuition": "  800,000 VND/period (100,000 VND/session)",
+        "payment": "Pay per period (no discount)<br>Immediate payment:   800,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Game-based learning & Group activities",
-        "location": "Community center / Cultural house"
+        "focus": "Task-based, game-based, and interactive activities",
+        "location": "A classroom at a private English center"
       },
       "Class_B": {
-        "tuition": "800,000 VND/period (100,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment:   800,000 VND",
+        "tuition": "  800,000 VND/period (100,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   760,000 VND/period)<br>Immediate payment: 2,280,000 VND",
         "deposit": "0.5-period deposit:   400,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Private English center"
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at a local community or cultural center"
       }
     },
     {
       "task": 3,
       "Class_A": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
+        "tuition": "  480,000 VND/period ( 60,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Private classroom at teacher's home"
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at the teacher's home"
       },
       "Class_B": {
         "tuition": "1,200,000 VND/period (150,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
+        "payment": "Pay 6 periods upfront (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
         "deposit": "1-period deposit: 1,200,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Community center / Cultural house"
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at a local community or cultural center"
       }
     },
     {
       "task": 4,
       "Class_A": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to   432,000 VND/period)<br>Immediate payment: 2,592,000 VND",
+        "tuition": "  960,000 VND/period (120,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   912,000 VND/period)<br>Immediate payment: 2,736,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Private English center"
+        "focus": "Phonics and foundational reading and writing skills",
+        "location": "A classroom at a local community or cultural center"
       },
       "Class_B": {
-        "tuition": "1,200,000 VND/period (150,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment: 1,200,000 VND",
-        "deposit": "0.5-period deposit:   600,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Phonics standardization & Foundation literacy",
-        "location": "Community center / Cultural house"
+        "tuition": "  960,000 VND/period (120,000 VND/session)",
+        "payment": "Pay per period (no discount)<br>Immediate payment:   960,000 VND",
+        "deposit": "0.5-period deposit:   480,000 VND (deducted from final period; forfeited if dropout)",
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at the teacher's home"
       }
     },
     {
       "task": 5,
       "Class_A": {
-        "tuition": "800,000 VND/period (100,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   760,000 VND/period)<br>Immediate payment: 2,280,000 VND",
+        "tuition": "  800,000 VND/period (100,000 VND/session)",
+        "payment": "Pay per period (no discount)<br>Immediate payment:   800,000 VND",
         "deposit": "0.5-period deposit:   400,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Game-based learning & Group activities",
-        "location": "Private English center"
+        "focus": "Phonics and foundational reading and writing skills",
+        "location": "A classroom at a private English center"
       },
       "Class_B": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to   432,000 VND/period)<br>Immediate payment: 2,592,000 VND",
+        "tuition": "  800,000 VND/period (100,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to   720,000 VND/period)<br>Immediate payment: 4,320,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Community center / Cultural house"
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at a local community or cultural center"
       }
     },
     {
       "task": 6,
       "Class_A": {
-        "tuition": "1,200,000 VND/period (150,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
+        "tuition": "  480,000 VND/period ( 60,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to   432,000 VND/period)<br>Immediate payment: 2,592,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Community center / Cultural house"
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at a private English center"
       },
       "Class_B": {
-        "tuition": "960,000 VND/period (120,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   912,000 VND/period)<br>Immediate payment: 2,736,000 VND",
-        "deposit": "0.5-period deposit:   480,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Private classroom at teacher's home"
+        "tuition": "  960,000 VND/period (120,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to   864,000 VND/period)<br>Immediate payment: 5,184,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at the teacher's home"
       }
     }
   ],
@@ -1513,103 +1525,103 @@
     {
       "task": 1,
       "Class_A": {
-        "tuition": "640,000 VND/period ( 80,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to   576,000 VND/period)<br>Immediate payment: 3,456,000 VND",
-        "deposit": "No deposit required (0 VND)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Community center / Cultural house"
+        "tuition": "  480,000 VND/period ( 60,000 VND/session)",
+        "payment": "Pay per period (no discount)<br>Immediate payment:   480,000 VND",
+        "deposit": "1-period deposit:   480,000 VND (deducted from final period; forfeited if dropout)",
+        "focus": "Phonics and foundational reading and writing skills",
+        "location": "A classroom at a private English center"
       },
       "Class_B": {
-        "tuition": "800,000 VND/period (100,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   760,000 VND/period)<br>Immediate payment: 2,280,000 VND",
-        "deposit": "0.5-period deposit:   400,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Phonics standardization & Foundation literacy",
-        "location": "Private classroom at teacher's home"
+        "tuition": "1,200,000 VND/period (150,000 VND/session)",
+        "payment": "Pay per period (no discount)<br>Immediate payment: 1,200,000 VND",
+        "deposit": "0.5-period deposit:   600,000 VND (deducted from final period; forfeited if dropout)",
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at a private English center"
       }
     },
     {
       "task": 2,
       "Class_A": {
-        "tuition": "800,000 VND/period (100,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to   720,000 VND/period)<br>Immediate payment: 4,320,000 VND",
-        "deposit": "No deposit required (0 VND)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Community center / Cultural house"
+        "tuition": "  640,000 VND/period ( 80,000 VND/session)",
+        "payment": "Pay per period (no discount)<br>Immediate payment:   640,000 VND",
+        "deposit": "1-period deposit:   640,000 VND (deducted from final period; forfeited if dropout)",
+        "focus": "Task-based, game-based, and interactive activities",
+        "location": "A classroom at a private English center"
       },
       "Class_B": {
-        "tuition": "960,000 VND/period (120,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   912,000 VND/period)<br>Immediate payment: 2,736,000 VND",
-        "deposit": "1-period deposit:   960,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Private English center"
+        "tuition": "  960,000 VND/period (120,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to   864,000 VND/period)<br>Immediate payment: 5,184,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Phonics and foundational reading and writing skills",
+        "location": "A classroom at the teacher's home"
       }
     },
     {
       "task": 3,
       "Class_A": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
+        "tuition": "  480,000 VND/period ( 60,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Private classroom at teacher's home"
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at the teacher's home"
       },
       "Class_B": {
         "tuition": "1,200,000 VND/period (150,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
+        "payment": "Pay 6 periods upfront (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
         "deposit": "1-period deposit: 1,200,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Community center / Cultural house"
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at a local community or cultural center"
       }
     },
     {
       "task": 4,
       "Class_A": {
-        "tuition": "1,200,000 VND/period (150,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to 1,140,000 VND/period)<br>Immediate payment: 3,420,000 VND",
-        "deposit": "0.5-period deposit:   600,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Private classroom at teacher's home"
+        "tuition": "  960,000 VND/period (120,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to   864,000 VND/period)<br>Immediate payment: 5,184,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Phonics and foundational reading and writing skills",
+        "location": "A classroom at a private English center"
       },
       "Class_B": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment:   480,000 VND",
-        "deposit": "1-period deposit:   480,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Private English center"
+        "tuition": "  960,000 VND/period (120,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to   864,000 VND/period)<br>Immediate payment: 5,184,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Phonics and foundational reading and writing skills",
+        "location": "A classroom at the teacher's home"
       }
     },
     {
       "task": 5,
       "Class_A": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to   432,000 VND/period)<br>Immediate payment: 2,592,000 VND",
+        "tuition": "  960,000 VND/period (120,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   912,000 VND/period)<br>Immediate payment: 2,736,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Phonics standardization & Foundation literacy",
-        "location": "Private classroom at teacher's home"
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at the teacher's home"
       },
       "Class_B": {
-        "tuition": "1,200,000 VND/period (150,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to 1,140,000 VND/period)<br>Immediate payment: 3,420,000 VND",
-        "deposit": "0.5-period deposit:   600,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Game-based learning & Group activities",
-        "location": "Private English center"
+        "tuition": "  960,000 VND/period (120,000 VND/session)",
+        "payment": "Pay per period (no discount)<br>Immediate payment:   960,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Phonics and foundational reading and writing skills",
+        "location": "A classroom at the teacher's home"
       }
     },
     {
       "task": 6,
       "Class_A": {
-        "tuition": "800,000 VND/period (100,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   760,000 VND/period)<br>Immediate payment: 2,280,000 VND",
-        "deposit": "1-period deposit:   800,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Private classroom at teacher's home"
+        "tuition": "  960,000 VND/period (120,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   912,000 VND/period)<br>Immediate payment: 2,736,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at the teacher's home"
       },
       "Class_B": {
-        "tuition": "960,000 VND/period (120,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment:   960,000 VND",
+        "tuition": "  960,000 VND/period (120,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to   864,000 VND/period)<br>Immediate payment: 5,184,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Phonics standardization & Foundation literacy",
-        "location": "Private English center"
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at a private English center"
       }
     }
   ],
@@ -1617,103 +1629,103 @@
     {
       "task": 1,
       "Class_A": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment:   480,000 VND",
-        "deposit": "0.5-period deposit:   240,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Private English center"
+        "tuition": "  800,000 VND/period (100,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to   720,000 VND/period)<br>Immediate payment: 4,320,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at the teacher's home"
       },
       "Class_B": {
-        "tuition": "1,200,000 VND/period (150,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
+        "tuition": "  960,000 VND/period (120,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   912,000 VND/period)<br>Immediate payment: 2,736,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Game-based learning & Group activities",
-        "location": "Community center / Cultural house"
+        "focus": "Task-based, game-based, and interactive activities",
+        "location": "A classroom at the teacher's home"
       }
     },
     {
       "task": 2,
       "Class_A": {
-        "tuition": "960,000 VND/period (120,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment:   960,000 VND",
+        "tuition": "  800,000 VND/period (100,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   760,000 VND/period)<br>Immediate payment: 2,280,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Phonics standardization & Foundation literacy",
-        "location": "Private classroom at teacher's home"
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at the teacher's home"
       },
       "Class_B": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
-        "deposit": "0.5-period deposit:   240,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Game-based learning & Group activities",
-        "location": "Private English center"
+        "tuition": "1,200,000 VND/period (150,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to 1,140,000 VND/period)<br>Immediate payment: 3,420,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at a private English center"
       }
     },
     {
       "task": 3,
       "Class_A": {
-        "tuition": "480,000 VND/period ( 60,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
+        "tuition": "  480,000 VND/period ( 60,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   456,000 VND/period)<br>Immediate payment: 1,368,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Private classroom at teacher's home"
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at the teacher's home"
       },
       "Class_B": {
         "tuition": "1,200,000 VND/period (150,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
+        "payment": "Pay 6 periods upfront (10% discount to 1,080,000 VND/period)<br>Immediate payment: 6,480,000 VND",
         "deposit": "1-period deposit: 1,200,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Community center / Cultural house"
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at a local community or cultural center"
       }
     },
     {
       "task": 4,
       "Class_A": {
-        "tuition": "800,000 VND/period (100,000 VND/session)",
-        "payment": "Upfront for 6 periods (10% discount to   720,000 VND/period)<br>Immediate payment: 4,320,000 VND",
+        "tuition": "  960,000 VND/period (120,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to   864,000 VND/period)<br>Immediate payment: 5,184,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Community center / Cultural house"
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at a private English center"
       },
       "Class_B": {
-        "tuition": "960,000 VND/period (120,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment:   960,000 VND",
-        "deposit": "1-period deposit:   960,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Game-based learning & Group activities",
-        "location": "Private English center"
+        "tuition": "  640,000 VND/period ( 80,000 VND/session)",
+        "payment": "Pay 3 periods upfront (5% discount to   608,000 VND/period)<br>Immediate payment: 1,824,000 VND",
+        "deposit": "1-period deposit:   640,000 VND (deducted from final period; forfeited if dropout)",
+        "focus": "Grammar review and school curriculum alignment",
+        "location": "A classroom at a local community or cultural center"
       }
     },
     {
       "task": 5,
       "Class_A": {
-        "tuition": "1,200,000 VND/period (150,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to 1,140,000 VND/period)<br>Immediate payment: 3,420,000 VND",
+        "tuition": "  800,000 VND/period (100,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to   720,000 VND/period)<br>Immediate payment: 4,320,000 VND",
         "deposit": "No deposit required (0 VND)",
-        "focus": "Game-based learning & Group activities",
-        "location": "Private classroom at teacher's home"
+        "focus": "Everyday conversation and natural speaking skills",
+        "location": "A classroom at a local community or cultural center"
       },
       "Class_B": {
-        "tuition": "640,000 VND/period ( 80,000 VND/session)",
-        "payment": "Pay per period (no discount)<br>Immediate payment:   640,000 VND",
-        "deposit": "1-period deposit:   640,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Communicative focus & Natural response",
-        "location": "Private English center"
+        "tuition": "  480,000 VND/period ( 60,000 VND/session)",
+        "payment": "Pay 6 periods upfront (10% discount to   432,000 VND/period)<br>Immediate payment: 2,592,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Phonics and foundational reading and writing skills",
+        "location": "A classroom at a private English center"
       }
     },
     {
       "task": 6,
       "Class_A": {
-        "tuition": "1,200,000 VND/period (150,000 VND/session)",
-        "payment": "Upfront for 3 periods (5% discount to 1,140,000 VND/period)<br>Immediate payment: 3,420,000 VND",
-        "deposit": "0.5-period deposit:   600,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Grammar review & School curriculum alignment",
-        "location": "Private classroom at teacher's home"
-      },
-      "Class_B": {
-        "tuition": "960,000 VND/period (120,000 VND/session)",
+        "tuition": "  960,000 VND/period (120,000 VND/session)",
         "payment": "Pay per period (no discount)<br>Immediate payment:   960,000 VND",
         "deposit": "1-period deposit:   960,000 VND (deducted from final period; forfeited if dropout)",
-        "focus": "Phonics standardization & Foundation literacy",
-        "location": "Community center / Cultural house"
+        "focus": "Phonics and foundational reading and writing skills",
+        "location": "A classroom at the teacher's home"
+      },
+      "Class_B": {
+        "tuition": "  960,000 VND/period (120,000 VND/session)",
+        "payment": "Pay per period (no discount)<br>Immediate payment:   960,000 VND",
+        "deposit": "No deposit required (0 VND)",
+        "focus": "Task-based, game-based, and interactive activities",
+        "location": "A classroom at the teacher's home"
       }
     }
   ]
@@ -1728,9 +1740,10 @@
     { id: "l3", key: "l3_speaking", text: "L3. I prefer an English class that focuses on speaking and listening rather than grammar and written exercises." },
     { id: "l4", key: "l4_curriculum", text: "L4. I prefer an English class that follows the school curriculum and helps with homework and test preparation." },
     { id: "l5", key: "l5_liquidity", text: "L5. Even when total tuition is affordable, paying several periods at once is difficult for my household budget." },
-    { id: "l6", key: "l6_advance", text: "L6. I would feel comfortable paying for several months of English tuition in advance if it reduced the overall cost." },
-    { id: "l7", key: "l7_travel", text: "L7. A program that requires a long travel time is less attractive to me, even if the tuition is lower." },
-    { id: "l8", key: "l8_location_conf", text: "L8. I feel less confident in the quality of an English class held at a community house than one held at a private English center." }
+    { id: "l6", key: "l6_advance", text: "L6. I feel completely comfortable and experience no financial difficulty paying tuition for multiple terms in advance." },
+    { id: "l7", key: "l7_deposit_concern", text: "L7. I am concerned about paying a non-refundable security deposit if my child discontinues the program early." },
+    { id: "l8", key: "l8_travel", text: "L8. A program that requires a long travel time is less attractive to me, even if the tuition is lower." },
+    { id: "l9", key: "l9_location_conf", text: "L9. I feel less confident in the quality of an English class held at a community house than one held at a private English center." }
   ];
 
   const SURVEY_COMPLETED_STORAGE_KEY = "cbc_survey_completed_en_v1";
@@ -1743,7 +1756,8 @@
   function showAlreadyCompletedScreen() {
     document.querySelectorAll(".step-page").forEach(el => el.classList.remove("active"));
     document.getElementById("thankYouTitle").innerText = "✓ YOU HAVE ALREADY COMPLETED THIS SURVEY";
-    document.getElementById("thankYouMsg1").innerText = "Thank you very much for your kind support and participation!";
+    document.getElementById("thankYouMsg1").innerText = "Our records show that this device/browser has already submitted a response. Each parent only needs to participate once.";
+    document.getElementById("thankYouMsg2").innerText = "Thank you very much for your kind support and participation!";
     currentStep = 11;
     document.getElementById("step11").classList.add("active");
     updateProgressBar();
@@ -1789,14 +1803,32 @@
     }
   }
 
-  function toggleQ7() {
-    const ext = document.querySelector('input[name="q6_ext"]:checked');
-    const q7Group = document.getElementById("q7_group");
+  function toggleQ3Other() {
+    const occ = document.querySelector('input[name="q3_occ"]:checked');
+    const otherInput = document.getElementById("q3_other_text");
+    if (occ && occ.value === "Other") {
+      otherInput.focus();
+    } else if (occ) {
+      otherInput.value = "";
+    }
+  }
+
+  function handleQ3OtherInput() {
+    const otherInput = document.getElementById("q3_other_text");
+    const otherRadio = document.getElementById("q3_occ_other");
+    if (otherInput.value.trim().length > 0 && otherRadio) {
+      otherRadio.checked = true;
+    }
+  }
+
+  function toggleQ8() {
+    const ext = document.querySelector('input[name="q7_ext"]:checked');
+    const q8Group = document.getElementById("q8_group");
     if (ext && ext.value === "Yes") {
-      q7Group.style.display = "block";
+      q8Group.style.display = "block";
     } else {
-      q7Group.style.display = "none";
-      document.querySelectorAll('input[name="q7_bud"]').forEach(r => r.checked = false);
+      q8Group.style.display = "none";
+      document.querySelectorAll('input[name="q8_bud"]').forEach(r => r.checked = false);
     }
   }
 
@@ -1901,7 +1933,6 @@
         </div>
 
         <div class="btn-nav-group">
-          <button type="button" class="btn btn-secondary" onclick="prevStep(${stepIndex})">« BACK</button>
           ${stepIndex === 10 
             ? `<button type="button" id="submitBtn" class="btn btn-primary" onclick="submitSurvey()">COMPLETE &amp; SUBMIT ✓</button>` 
             : `<button type="button" class="btn btn-primary" onclick="nextStep(${stepIndex})">NEXT »</button>`}
@@ -1930,13 +1961,15 @@
       let dist = document.getElementById("q1_district").value.trim();
       let rel = document.querySelector('input[name="q2_rel"]:checked');
       let relOther = document.getElementById("q2_other_text").value.trim();
-      let inc = document.querySelector('input[name="q3_inc"]:checked');
-      let stab = document.querySelector('input[name="q4_stab"]:checked');
-      let gradeNodes = document.querySelectorAll('input[name="q5_grade"]:checked');
-      let ext = document.querySelector('input[name="q6_ext"]:checked');
-      let bud = document.querySelector('input[name="q7_bud"]:checked');
+      let occ = document.querySelector('input[name="q3_occ"]:checked');
+      let occOther = document.getElementById("q3_other_text").value.trim();
+      let inc = document.querySelector('input[name="q4_inc"]:checked');
+      let stab = document.querySelector('input[name="q5_stab"]:checked');
+      let gradeNodes = document.querySelectorAll('input[name="q6_grade"]:checked');
+      let ext = document.querySelector('input[name="q7_ext"]:checked');
+      let bud = document.querySelector('input[name="q8_bud"]:checked');
 
-      if (!dist || !rel || !inc || !stab || gradeNodes.length === 0 || !ext) {
+      if (!dist || !rel || !occ || !inc || !stab || gradeNodes.length === 0 || !ext) {
         showAlert("⚠️ Please complete all questions in Part 1 before proceeding.");
         return false;
       }
@@ -1944,19 +1977,24 @@
         showAlert("⚠️ Please specify your relationship to the child in Question 2.");
         return false;
       }
+      if (occ.value === "Other" && !occOther) {
+        showAlert("⚠️ Please specify your current occupation in Question 3.");
+        return false;
+      }
       if (ext.value === "Yes" && !bud) {
-        showAlert("⚠️ Please select your average monthly spending in Question 7 before proceeding.");
+        showAlert("⚠️ Please select your average monthly spending in Question 8 before proceeding.");
         return false;
       }
 
       // Keys match exact Google Apps Script doPost(e) column mapping
       surveyAnswers.q1_district = dist;
       surveyAnswers.q2_relationship = (rel.value === "Other") ? `Other: ${relOther}` : rel.value;
-      surveyAnswers.q3_income = inc.value;
-      surveyAnswers.q4_stability = stab.value;
-      surveyAnswers.q5_grade = Array.from(gradeNodes).map(cb => cb.value).join(", ");
-      surveyAnswers.q6_external = ext.value;
-      surveyAnswers.q7_spending = (ext.value === "Yes" && bud) ? bud.value : "Not applicable (No outside class)";
+      surveyAnswers.q3_occupation = (occ.value === "Other") ? `Other: ${occOther}` : occ.value;
+      surveyAnswers.q4_income = inc.value;
+      surveyAnswers.q5_stability = stab.value;
+      surveyAnswers.q6_grade = Array.from(gradeNodes).map(cb => cb.value).join(", ");
+      surveyAnswers.q7_external = ext.value;
+      surveyAnswers.q8_spending = (ext.value === "Yes" && bud) ? bud.value : "Not applicable (No outside class)";
     }
 
     if (step === 2) {
